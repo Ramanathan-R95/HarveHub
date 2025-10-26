@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Advisory</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+  
+
+  <style>
+    /* 🌈 Gradient Background Animation */
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(-45deg, #3a0ca3, #0b1b66, #20025c, #7209b7);
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+      color: #fdfdfd;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h2 {
+      margin-top: 30px;
+      color: #f9f871;
+      font-size: 1.8rem;
+      text-align: center;
+      text-shadow: 0 0 20px #fff77a80;
+      transition: transform 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    h2:hover {
+      transform: scale(1.03);
+      text-shadow: 0 0 30px #f9f871;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      width: 90%;
+      max-width: 420px;
+      margin-top: 25px;
+      transition: transform 0.3s ease;
+    }
+
+    form:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #f9f871;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    select {
+      background-color: rgba(0, 0, 0, 0.4);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    select option {
+      background-color: #2a2a3b;
+      color: #fff;
+    }
+
+    select:hover {
+      border-color: #f9f871;
+      box-shadow: 0 0 12px #f9f87180;
+    }
+
+    button {
+      background: linear-gradient(90deg, #f72585, #7209b7);
+      color: #fff;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      margin-top: 20px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px #f7258577;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #b5179e, #3a0ca3);
+      box-shadow: 0 0 25px #f72585;
+      transform: scale(1.05);
+    }
+
+    /* 🌤️ Weather Result Card */
+    .result-card {
+      display: none;
+      margin-top: 30px;
+      padding: 25px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .result-card h3 {
+      color: #f9f871;
+      margin-bottom: 10px;
+      text-shadow: 0 0 15px #f9f87180;
+    }
+
+    .result-item {
+      font-size: 1.1rem;
+      margin: 8px 0;
+    }
+
+    .advice-list {
+      margin-top: 15px;
+      text-align: left;
+      list-style: none;
+      padding: 0;
+    }
+
+    .advice-list li {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 10px 15px;
+      border-radius: 10px;
+      margin: 6px 0;
+      line-height: 1.5;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .advice-list li:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 15px #f9f87180;
+    }
+
+    .advice-list li::before {
+      content: "🌾";
+      position: absolute;
+      left: -25px;
+      top: 8px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 600px) {
+      form, .result-card {
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .advice-list li {
+        font-size: 0.95rem;
+      }
+
+      .advice-list li::before {
+        left: -20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <%- include("partials/navbar") %>
+  <h2>🌤️ Weather Advisory Portal</h2>
+
+  <form id="weatherForm">
+    <label for="state">State:</label>
+    <select id="state" name="state" required>
+      <option value="">--Select State--</option>
+    </select>
+
+    <label for="district">District:</label>
+    <select id="district" name="district" required>
+      <option value="">--Select District--</option>
+    </select>
+
+    <button type="button" id="getWeatherBtn">Get Weather</button>
+  </form>
+
+  <div class="result-card" id="weatherResult">
+    <h3>Weather Report</h3>
+    <div class="result-item">🌡️ Temperature: <span id="temp">--</span> °C</div>
+    <div class="result-item">💧 Humidity: <span id="humidity">--</span>%</div>
+    <div class="result-item">🌬️ Wind Speed: <span id="wind">--</span> km/h</div>
+    <h4 style="margin-top:15px; color:#f9f871;">Farming Advice:</h4>
+    <ul class="advice-list" id="adviceList">
+      <li>--</li>
+    </ul>
+  </div>
+
+  <script>
+    const stateDistrictMap = {
+      "Tamil Nadu": ["Ariyalur","Chennai",
+        "Coimbatore", "Madurai", "Tiruchirappalli", "Salem",
+        "Erode", "Vellore", "Tirunelveli", "Dindigul", "Villupuram",
+        "Cuddalore", "Thanjavur", "Thoothukudi", "Namakkal", "Karur",
+        "Nagapattinam", "Kanchipuram", "Krishnagiri", "Sivaganga", "Virudhunagar"
+      ],
+      "Kerala": [
+        "Thiruvananthapuram", "Kollam", "Pathanamthitta", "Alappuzha", "Kottayam",
+        "Idukki", "Ernakulam", "Thrissur", "Palakkad", "Malappuram",
+        "Kozhikode", "Wayanad", "Kannur", "Kasaragod", "Muvattupuzha",
+        "Perumbavoor", "Angamaly", "Kothamangalam", "Piravom", "Chalakudy"
+      ],
+      "Karnataka": [
+        "Mysuru", "Mangalore", "Hubballi",
+        "Belagavi", "Kalaburagi", "Ballari", "Davanagere", "Shimoga",
+        "Udupi", "Raichur", "Bagalkot", "Chitradurga", "Mandya",
+        "Hassan", "Tumakuru", "Kodagu", "Koppal", "Yadgir","Banglore"
+      ],
+      "Maharashtra": [
+        "Mumbai", "Pune", "Nagpur", "Nashik", "Thane",
+        "Kolhapur", "Sangli", "Solapur", "Ahmednagar", "Aurangabad",
+        "Beed", "Latur", "Satara", "Ratnagiri", "Wardha",
+        "Chandrapur", "Jalgaon", "Buldhana", "Gondia", "Gadchiroli"
+      ],
+      "Uttar Pradesh": [
+        "Lucknow", "Kanpur", "Agra", "Varanasi", "Prayagraj",
+        "Meerut", "Ghaziabad", "Noida", "Aligarh", "Moradabad",
+        "Bareilly", "Saharanpur", "Gorakhpur", "Jhansi", "Faizabad",
+        "Banda", "Etawah", "Muzaffarnagar", "Firozabad", "Sitapur"
+      ],
+      "West Bengal": [
+        "Kolkata", "Howrah", "Hooghly", "Darjeeling", "Jalpaiguri",
+        "Malda", "Murshidabad", "Birbhum", "Bankura", "Purulia",
+        "Nadia", "Cooch Behar", "South 24 Parganas", "North 24 Parganas", "Bardhaman",
+        "Alipurduar", "Paschim Medinipur", "Purba Medinipur", "Kalimpong", "Siliguri"
+      ],
+      "Gujarat": [
+        "Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar",
+        "Jamnagar", "Junagadh", "Kutch", "Gandhinagar", "Anand",
+        "Navsari", "Valsad", "Porbandar", "Patan", "Banaskantha",
+        "Dahod", "Narmada", "Tapi", "Amreli", "Bharuch"
+      ],
+      "Rajasthan": [
+        "Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer",
+        "Bikaner", "Alwar", "Bharatpur", "Sikar", "Nagaur",
+        "Barmer", "Pali", "Churu", "Jhunjhunu", "Banswara",
+        "Dungarpur", "Tonk", "Jhalawar", "Chittorgarh", "Bundi"
+      ],
+      "Madhya Pradesh": [
+        "Bhopal", "Indore", "Jabalpur", "Gwalior", "Ujjain",
+        "Sagar", "Rewa", "Satna", "Dewas", "Ratlam",
+        "Khandwa", "Chhindwara", "Shivpuri", "Hoshangabad", "Sehore",
+        "Betul", "Vidisha", "Neemuch", "Mandsaur", "Katni"
+      ],
+      "Telangana": [
+        "Hyderabad", "Warangal", "Nizamabad", "Karimnagar", "Khammam",
+        "Mahbubnagar", "Rangareddy", "Adilabad", "Nalgonda", "Medak",
+        "Sangareddy", "Jagtial", "Kamareddy", "Suryapet", "Mancherial",
+        "Peddapalli", "Bhadradri", "Jogulamba", "Wanaparthy", "Vikarabad"
+      ]
+    };
+
+
+    const stateSelect = document.getElementById("state");
+    const districtSelect = document.getElementById("district");
+
+    Object.keys(stateDistrictMap).forEach(state => {
+      const opt = document.createElement("option");
+      opt.value = state;
+      opt.textContent = state;
+      stateSelect.appendChild(opt);
+    });
+
+    stateSelect.addEventListener("change", function() {
+      districtSelect.innerHTML = '<option value="">--Select District--</option>';
+      const districts = stateDistrictMap[this.value] || [];
+      districts.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        districtSelect.appendChild(opt);
+      });
+    });
+  </script>
+  <script src="/js/weatherAdvisory.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

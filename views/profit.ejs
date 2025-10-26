@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oilseed Profit Estimator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ====== GLOBAL STYLES ====== */
+    * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #0d0f16, #05060a 70%);
+    color: #fdfdfd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-x: hidden;
+    margin-top: 40px;
+    }
+
+    h1 {
+    font-family: 'Orbitron', sans-serif;
+    color: #ffcf4d;
+    font-size: 2rem;
+    text-align: center;
+    margin: 40px 0 20px 0;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px #ffc01e, 0 0 24px #ffc01e;
+    transition: all 0.3s ease;
+    }
+
+    h1:hover {
+    transform: scale(1.05);
+    }
+
+    /* ====== FORM CONTAINER ====== */
+    form {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+    padding: 30px 25px;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 192, 30, 0.3);
+    box-shadow: 0 0 20px rgba(255, 192, 30, 0.1);
+    margin-top: 15px;
+    width: 90%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: all 0.3s ease;
+    }
+
+    form:hover {
+    box-shadow: 0 0 25px #ffc01e;
+    border-color: #ffc01e;
+    }
+
+    label {
+    font-weight: 600;
+    color: #ffcf4d;
+    }
+
+    /* ====== INPUTS & SELECT ====== */
+    select,
+    input {
+    padding: 12px;
+    border: 2px solid #222;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+    appearance: none;
+    }
+
+    select:hover,
+    input:hover {
+    border-color: #ffc01e;
+    box-shadow: 0 0 10px #ffc01e;
+    }
+
+    select:focus,
+    input:focus {
+    border-color: #ffcf4d;
+    box-shadow: 0 0 12px #ffcf4d;
+    }
+
+    /* ====== FIX FOR DROPDOWN OPTIONS ====== */
+    select option {
+    background-color: #1a1c23;
+    color: #ffc01e;
+    font-weight: 500;
+    border: none;
+    }
+
+    /* ====== BUTTON ====== */
+    button {
+    background: linear-gradient(90deg, #ffc01e, #ff9f1c);
+    color: #111;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    }
+
+    button:hover {
+    box-shadow: 0 0 18px #ffc01e, 0 0 35px #ff9f1c;
+    transform: translateY(-3px);
+    }
+
+    /* ====== RESULT SECTION ====== */
+    .result-container {
+    margin-top: 35px;
+    width: 90%;
+    max-width: 440px;
+    display: none;
+    animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glow-panel {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 25px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 25px rgba(255, 192, 30, 0.3);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    }
+
+    .glow-panel::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, #ffc01e, #ff7f00, #ffc01e);
+    animation: rotate 4s linear infinite;
+    z-index: 0;
+    opacity: 0.4;
+    }
+
+    @keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+    }
+
+    .glow-panel > div {
+    position: relative;
+    z-index: 1;
+    }
+
+    .result-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    color: #ffcf4d;
+    text-shadow: 0 0 10px #ffc01e;
+    margin: 8px 0;
+    }
+
+    .label {
+    font-size: 0.95rem;
+    color: #ddd;
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 600px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+    form {
+        padding: 20px;
+    }
+    .result-value {
+        font-size: 1.2rem;
+    }
+    }
+</style>
+
+</head>
+
+<body>
+  
+
+  <h1>🌾 Oilseed Profit Estimator</h1>
+
+  <form id="profitForm">
+    <label for="crop">Crop Type</label>
+    <select name="crop" id="crop">
+      <% for(let seed of oilseedsInIndia){ %>
+        <option value="<%=seed%>"><%= seed %></option>
+      <% } %>
+    </select>
+
+    <label for="acres">Size of Land (in acres)</label>
+    <input type="number" id="acres" name="acres" placeholder="e.g. 5">
+
+    <label for="cost">Seed cost per Acre (₹)</label>
+    <input type="number" id="cost" name="cost" placeholder="e.g. 2500">
+
+    <label for="labCost">Total cost for labour & fertilizers (₹)</label>
+    <input type="number" id="labCost" name="labCost" placeholder="e.g. 10000">
+
+    <button type="button" id="estimateBtn">Estimate</button>
+  </form>
+
+  <!-- RESULT SECTION -->
+  <div class="result-container" id="resultCard">
+    <div class="glow-panel">
+      <div>
+        <div class="label">Total Cost</div>
+        <div class="result-value" id="totalCost">₹0</div>
+
+        <div class="label">Revenue</div>
+        <div class="result-value" id="revenue">₹0</div>
+
+        <div class="label">Estimated Profit</div>
+        <div class="result-value" id="profit">₹0</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/profitEstimate.js"></script>
+
+  <!-- <script>
+    const estimateBtn = document.getElementById('estimateBtn');
+    const resultCard = document.getElementById('resultCard');
+
+    estimateBtn.addEventListener('click', () => {
+      // Show result section
+      resultCard.style.display = 'block';
+
+      // Example glowing animation for result reveal
+      const values = document.querySelectorAll('.result-value');
+      values.forEach(v => {
+        v.style.opacity = '0';
+        setTimeout(() => {
+          v.style.opacity = '1';
+          v.style.transition = 'opacity 0.8s ease';
+        }, 200);
+      });
+    });
+  </script> -->
+   <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script> -->
+</body>
+</html>

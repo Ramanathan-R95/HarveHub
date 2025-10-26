@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>State–District Selection</title>
+  <style>
+    body { font-family: "Segoe UI", Arial; margin: 40px; }
+    form { max-width: 500px; margin: auto; }
+    select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    button {
+      background-color: #2e8b57;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    h2 { text-align: center; color: #2e8b57; }
+  </style>
+</head>
+<body>
+  <h2>Select State and District</h2>
+  <form action="/home/marketprice" method="post">
+    <label for="state">State:</label>
+    <select id="state" name="state" required>
+      <option value="">--Select State--</option>
+    </select>
+
+    <label for="district">District:</label>
+    <select id="district" name="district" required>
+      <option value="">--Select District--</option>
+    </select>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    
+    const stateDistrictMap = {
+      "Tamil Nadu": ["Ariyalur",
+        "Coimbatore", "Madurai", "Tiruchirappalli", "Salem",
+        "Erode", "Vellore", "Tirunelveli", "Dindigul", "Villupuram",
+        "Cuddalore", "Thanjavur", "Thoothukudi", "Namakkal", "Karur",
+        "Nagapattinam", "Kanchipuram", "Krishnagiri", "Sivaganga", "Virudhunagar"
+      ],
+      "Kerala": [
+        "Thiruvananthapuram", "Kollam", "Pathanamthitta", "Alappuzha", "Kottayam",
+        "Idukki", "Ernakulam", "Thrissur", "Palakkad", "Malappuram",
+        "Kozhikode", "Wayanad", "Kannur", "Kasaragod", "Muvattupuzha",
+        "Perumbavoor", "Angamaly", "Kothamangalam", "Piravom", "Chalakudy"
+      ],
+      "Karnataka": [
+        "Mysuru", "Mangalore", "Hubballi",
+        "Belagavi", "Kalaburagi", "Ballari", "Davanagere", "Shimoga",
+        "Udupi", "Raichur", "Bagalkot", "Chitradurga", "Mandya",
+        "Hassan", "Tumakuru", "Kodagu", "Koppal", "Yadgir"
+      ],
+      "Maharashtra": [
+        "Mumbai", "Pune", "Nagpur", "Nashik", "Thane",
+        "Kolhapur", "Sangli", "Solapur", "Ahmednagar", "Aurangabad",
+        "Beed", "Latur", "Satara", "Ratnagiri", "Wardha",
+        "Chandrapur", "Jalgaon", "Buldhana", "Gondia", "Gadchiroli"
+      ],
+      "Uttar Pradesh": [
+        "Lucknow", "Kanpur", "Agra", "Varanasi", "Prayagraj",
+        "Meerut", "Ghaziabad", "Noida", "Aligarh", "Moradabad",
+        "Bareilly", "Saharanpur", "Gorakhpur", "Jhansi", "Faizabad",
+        "Banda", "Etawah", "Muzaffarnagar", "Firozabad", "Sitapur"
+      ],
+      "West Bengal": [
+        "Kolkata", "Howrah", "Hooghly", "Darjeeling", "Jalpaiguri",
+        "Malda", "Murshidabad", "Birbhum", "Bankura", "Purulia",
+        "Nadia", "Cooch Behar", "South 24 Parganas", "North 24 Parganas", "Bardhaman",
+        "Alipurduar", "Paschim Medinipur", "Purba Medinipur", "Kalimpong", "Siliguri"
+      ],
+      "Gujarat": [
+        "Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar",
+        "Jamnagar", "Junagadh", "Kutch", "Gandhinagar", "Anand",
+        "Navsari", "Valsad", "Porbandar", "Patan", "Banaskantha",
+        "Dahod", "Narmada", "Tapi", "Amreli", "Bharuch"
+      ],
+      "Rajasthan": [
+        "Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer",
+        "Bikaner", "Alwar", "Bharatpur", "Sikar", "Nagaur",
+        "Barmer", "Pali", "Churu", "Jhunjhunu", "Banswara",
+        "Dungarpur", "Tonk", "Jhalawar", "Chittorgarh", "Bundi"
+      ],
+      "Madhya Pradesh": [
+        "Bhopal", "Indore", "Jabalpur", "Gwalior", "Ujjain",
+        "Sagar", "Rewa", "Satna", "Dewas", "Ratlam",
+        "Khandwa", "Chhindwara", "Shivpuri", "Hoshangabad", "Sehore",
+        "Betul", "Vidisha", "Neemuch", "Mandsaur", "Katni"
+      ],
+      "Telangana": [
+        "Hyderabad", "Warangal", "Nizamabad", "Karimnagar", "Khammam",
+        "Mahbubnagar", "Rangareddy", "Adilabad", "Nalgonda", "Medak",
+        "Sangareddy", "Jagtial", "Kamareddy", "Suryapet", "Mancherial",
+        "Peddapalli", "Bhadradri", "Jogulamba", "Wanaparthy", "Vikarabad"
+      ]
+    };
+
+    const stateSelect = document.getElementById("state");
+    const districtSelect = document.getElementById("district");
+// console.log(BASE_URL);
+    // Populate state dropdown
+    Object.keys(stateDistrictMap).forEach(state => {
+      const opt = document.createElement("option");
+      opt.value = state;
+      opt.textContent = state;
+      stateSelect.appendChild(opt);
+    });
+
+    // When state changes → update district dropdown
+    stateSelect.addEventListener("change", function() {
+      const selectedState = this.value;
+      districtSelect.innerHTML = '<option value="">--Select District--</option>'; // reset
+
+      if (selectedState && stateDistrictMap[selectedState]) {
+        stateDistrictMap[selectedState].forEach(district => {
+          const opt = document.createElement("option");
+          opt.value = district;
+          opt.textContent = district;
+          districtSelect.appendChild(opt);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

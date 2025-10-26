@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandi Prices</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"rel="stylesheet">
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: #111318; /* main screen background */
+            color: #fff;
+            padding: 80px 20px 20px 20px; /* top padding for navbar */
+            min-height: 100vh;
+            margin-top: 40px;
+        }
+
+        h1, h2, .top-description {
+            text-align: center;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: #ddcfc0;
+            font-size: 2.5rem;
+            padding: 10px;
+            border: 2px solid transparent;
+            border-radius: 10px;
+        }
+
+        h1:hover {
+            color: #fff;
+            border: 2px solid #ffc01e;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #ffc01e;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color:#ddcfc0;
+            font-size: 1.8rem;
+            padding: 8px;
+            border: 2px solid transparent;
+            border-radius: 8px;
+        }
+
+        h2:hover {
+            color: #fff;
+            border: 2px solid #ffc01e;
+            transform: scale(1.03);
+            box-shadow: 0 0 12px #ffc01e;
+        }
+
+        .top-description {
+            font-size: 1rem;
+            color: #cfd8dc;
+            margin-bottom: 30px;
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 0;
+        }
+
+        .card-container {
+            width: 260px;
+        }
+
+        section {
+            border-radius: 18px;
+            padding: 22px;
+            width: 100%;
+            min-height: 200px;
+            background-color: #f0e7d5; /* card background */
+            color: #4b3935; /* card text color */
+            border: 2px solid transparent;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            transition: transform 0.25s ease, box-shadow 0.4s ease, border 0.4s ease, filter 0.4s ease;
+        }
+
+        section:hover {
+            transform: rotateY(6deg) scale(1.03);
+            
+            border: 2px solid #ffc01e;
+            filter: brightness(1.05);
+
+            border: 2px solid #ffc01e;
+           
+            box-shadow: 0 0 15px #ffc01e;
+        }
+
+        section p {
+            margin: 10px 0;
+            font-size: 2.5em;
+            font-weight:bold;
+            text-align: center;
+        }
+
+        .commodity-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #ddcfc0;
+            border: 2px solid rgb(255, 196, 95);
+            border-radius: 2rem;
+            background-color: #16191f;
+        }
+
+        .card-content {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #4b3935;
+        }
+
+        section ul li {
+            background: rgba(75,57,53,0.1);
+            padding: 6px 10px;
+            margin: 5px 0;
+            border-radius: 8px;
+            color: #4b3935;
+            font-weight: 500;
+        }
+
+        .price-kg {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #4b3935;
+        }
+
+        @media (max-width: 600px) {
+            .card-container {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <h1><%= state %></h1>
+    <h2><%= district %></h2>
+    <p class="top-description">
+        Explore the latest market prices of commodities in <%= district %>, <%= state %>. Make informed trading decisions easily!
+    </p>
+
+    <ul class="">
+        
+    </ul>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/priceApi.js"></script>
+</body>
+</html>
+
