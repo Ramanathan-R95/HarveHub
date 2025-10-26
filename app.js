@@ -12,6 +12,9 @@ app.use(express.static(path.join(__dirname,"public")));
 app.get("/home",(req,res)=>{
     res.render("Home.ejs");
 })
+app.get("/",(req,res)=>{
+    res.render("root.ejs");
+})
 app.get("/home/marketprice",(req,res)=>{
     res.render("marketPrice.ejs");
 })
